@@ -25,7 +25,7 @@ nav a:hover,nav a:focus-visible,nav a.on{border-color:var(--sea);color:var(--sea
 .dd ul{display:none;position:absolute;left:50%;transform:translateX(-50%);top:100%;list-style:none;margin:0;padding:10px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-width:210px;text-align:left;box-shadow:0 12px 30px rgba(62,52,112,.12)}
 .dd:hover ul,.dd:focus-within ul{display:block}
 .dd li a{display:block;padding:8px 20px;border:0}
-.soc{display:inline-flex;align-items:center;gap:16px}.soc a{font-size:15px;color:var(--soft)}
+.soc{display:inline-flex;align-items:center;gap:10px;margin-left:6px;padding-left:26px;border-left:1px solid var(--line)}.soc a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1.5px solid var(--sea);border-radius:50%;color:var(--sea);transition:background .25s,color .25s}.soc svg{width:23px!important;height:23px!important;margin:0!important}.soc a:hover{background:var(--sea);color:#fff;border-color:var(--sea)}@media(max-width:640px){.soc{margin-left:0;padding-left:0;border-left:0;width:100%;justify-content:center;margin-top:6px}}
 @media(max-width:640px){header{position:static;padding-top:16px}.logo b{font-size:27px}.logo svg{width:46px;height:36px}nav{gap:2px 18px;font-size:15px}}
 
 /* page heading */
