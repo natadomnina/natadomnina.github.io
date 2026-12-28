@@ -30,14 +30,15 @@ header{background:var(--bg);text-align:center;padding:24px 16px 0;position:stick
 .logo{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--plum)}
 .logo b{font:400 36px/1 "Libre Baskerville",serif}
 .logo svg{width:64px;height:50px;color:var(--sea)}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;padding:14px 0;font-size:17px;font-weight:400}
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 30px;padding:14px 0;font-size:17px;font-weight:400}
+nav>a,.dd>a{display:inline-flex;align-items:center;gap:6px;line-height:1.2}
 nav a{text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .25s,color .25s}
 nav a:hover,nav a:focus-visible{border-color:var(--sea);color:var(--sea);outline:none}
-.dd{position:relative}
+.dd{position:relative;display:flex;align-items:center}
 .dd ul{display:none;position:absolute;left:50%;transform:translateX(-50%);top:100%;list-style:none;margin:0;padding:10px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-width:210px;text-align:left;box-shadow:0 12px 30px rgba(62,52,112,.12)}
 .dd:hover ul,.dd:focus-within ul{display:block}
 .dd li a{display:block;padding:8px 20px;border:0}
-.soc{display:inline-flex;gap:16px}.soc a{font-size:15px;color:var(--soft)}
+.soc{display:inline-flex;align-items:center;gap:16px}.soc a{font-size:15px;color:var(--soft)}
 </style>
 <header>
   <a class="logo" href="#top" aria-label="Natalia Domnina, home">
@@ -46,7 +47,7 @@ nav a:hover,nav a:focus-visible{border-color:var(--sea);color:var(--sea);outline
   </a>
   <nav aria-label="Main">
     <a href="#top">Home</a>
-    <span class="dd"><a href="#works">Works ▾</a>
+    <span class="dd"><a href="#works">Works <svg width="10" height="6" viewBox="0 0 10 6" fill="currentColor" aria-hidden="true"><path d="M0 0h10L5 6z"/></svg></a>
       <ul><li><a href="#works">The Birds Series</a></li><li><a href="#series">Fantasy &amp; Myths</a></li><li><a href="#series">Flowers</a></li><li><a href="#series">Book Illustration</a></li></ul></span>
     <a href="#about">About</a>
     <a href="#exhibited">CV</a>
