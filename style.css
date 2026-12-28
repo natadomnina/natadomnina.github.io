@@ -67,5 +67,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--sea)}
 
 /* zoom in place: the image enlarges inside its own frame and follows the cursor */
 .zoom{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 18px 50px rgba(62,52,112,.16);cursor:zoom-in;touch-action:pan-y}
-.zoom img{display:block;width:100%;will-change:transform;transform-origin:center}
+.zoom img{display:block;width:100%;transform-origin:center}
 .zoom.on{cursor:crosshair;touch-action:none}
+/* side gutters always win over vertical-only paddings */
+.wrap{padding-left:24px!important;padding-right:24px!important}
+@media(max-width:640px){.wrap{padding-left:20px!important;padding-right:20px!important}.grid,.grid.g3{gap:28px 16px}.sec{padding-top:52px;padding-bottom:52px}}
+.prose{padding-left:24px;padding-right:24px;box-sizing:border-box}
+@media(max-width:640px){.prose{padding-left:20px;padding-right:20px}.wrap .prose{padding-left:0;padding-right:0}}
+@media(min-width:641px){.wrap .prose{padding-left:0;padding-right:0}}
+@media(max-width:640px){.prose .cvl li{grid-template-columns:92px minmax(0,1fr);gap:12px}}
