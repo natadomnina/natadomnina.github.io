@@ -41,28 +41,19 @@
     <div class="small">© 2026 Natalia Domnina. All artworks are copyright of the artist. · <a href="press.html">Press kit</a></div>
   </div>
 </footer>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork"><div class="lbv"><img alt="" draggable="false"></div><p class="lbc"></p><div class="lbt"><button type="button" data-a="out" aria-label="Zoom out">−</button><button type="button" data-a="in" aria-label="Zoom in">+</button><button type="button" data-a="fit" aria-label="Fit to screen">⤢</button><button type="button" data-a="x" aria-label="Close">×</button></div></div>
+
 <script>
 {
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
-const lb=document.getElementById('lb');
-if(lb){const v=lb.querySelector('.lbv'),im=v.querySelector('img'),cap=lb.querySelector('.lbc');
- let z=1,x=0,y=0,drag=null,pts=new Map(),pinch=0;
- const ap=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${z})`;v.classList.toggle('zoomed',z>1)};
- const setZ=(nz,cx,cy)=>{nz=Math.min(6,Math.max(1,nz));const r=v.getBoundingClientRect();cx=(cx??r.left+r.width/2)-r.left-r.width/2;cy=(cy??r.top+r.height/2)-r.top-r.height/2;x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;if(z===1){x=0;y=0}ap()};
- const open=b=>{im.src=b.dataset.zoom;im.alt=b.dataset.cap||'';cap.textContent=b.dataset.cap||'';z=1;x=0;y=0;ap();lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('[data-a=x]').focus()};
- const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
- document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>open(b)));
- lb.querySelectorAll('.lbt button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const a=b.dataset.a;if(a==='x')close();else if(a==='in')setZ(z*1.6);else if(a==='out')setZ(z/1.6);else setZ(1)}));
- v.addEventListener('wheel',e=>{e.preventDefault();setZ(z*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
- v.addEventListener('dblclick',e=>setZ(z>1?1:2.5,e.clientX,e.clientY));
- v.addEventListener('pointerdown',e=>{v.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,c]=[...pts.values()];pinch=Math.hypot(a[0]-c[0],a[1]-c[1])}else drag=[e.clientX-x,e.clientY-y]});
- v.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,c]=[...pts.values()],d=Math.hypot(a[0]-c[0],a[1]-c[1]);if(pinch){setZ(z*d/pinch,(a[0]+c[0])/2,(a[1]+c[1])/2)}pinch=d}else if(drag&&z>1){x=e.clientX-drag[0];y=e.clientY-drag[1];ap()}});
- const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size)drag=null;else{const[p0]=[...pts.values()];drag=[p0[0]-x,p0[1]-y]}};
- v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
- v.addEventListener('click',e=>{if(e.target===v&&z===1)close()});
- addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='+'||e.key==='=')setZ(z*1.6);if(e.key==='-')setZ(z/1.6)});}
+document.querySelectorAll('.zoom').forEach(z=>{const im=z.querySelector('img');let on=false;
+ const at=e=>{const r=z.getBoundingClientRect();im.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`};
+ const zin=e=>{on=true;at(e);z.classList.add('on')},zout=()=>{on=false;z.classList.remove('on')};
+ z.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')zin(e)});
+ z.addEventListener('pointermove',e=>{if(on)at(e)});
+ z.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')zout()});
+ z.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){if(on)zout();else zin(e)}});
+});
 }
 </script>
 </body>
