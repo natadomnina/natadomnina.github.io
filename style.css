@@ -14,7 +14,7 @@ a{color:inherit}img{display:block;max-width:100%}
 
 /* header */
 header{background:var(--bg);text-align:center;padding:24px 16px 0;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-.logo{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--plum)}
+.logo{display:inline-flex;align-items:center;gap:2px;text-decoration:none;color:var(--plum)}
 .logo b{font:400 36px/1 "Libre Baskerville",serif}
 .logo svg{width:100px;height:67px;color:var(--sea)}.logo svg path{vector-effect:non-scaling-stroke;stroke-width:1.4px}
 nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 30px;padding:24px 0 14px;font-size:17px;font-weight:400}
