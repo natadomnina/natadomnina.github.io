@@ -43,7 +43,8 @@
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.04)}}
 .hero div{position:relative;z-index:1;text-align:center;padding:22vh 16px 0}
 .hero h1{font:600 clamp(44px,7.6vw,100px)/1.02 "Josefin Sans",sans-serif;color:var(--plum)}
-.hero p{margin:18px 0 0;font-size:19px;color:var(--ink)}
+.hero p{display:inline-block;margin:20px 0 0;padding:6px 18px;font-size:24px;font-weight:400;letter-spacing:.02em;color:var(--plum);background:rgba(250,246,238,.78);border-radius:999px}
+@media(max-width:640px){.hero p{font-size:15px;padding:5px 14px;border-radius:16px}}
 .hero .ph{text-decoration:none;position:absolute;right:16px;bottom:12px;z-index:1;color:var(--plum);background:rgba(250,246,238,.75);padding:2px 8px;border-radius:6px}
 </style>
 <section class="hero" id="top">
@@ -52,7 +53,6 @@
     <h1>Watercolor Artist<br>&amp; Illustrator</h1>
     <p>Birds, secret gardens and fairy tales · based in Serbia</p>
   </div>
-  <a class="ph" href="birds-golden-hour.html">Detail: Golden Hour, The Birds Series</a>
 </section>
 
 <style>
