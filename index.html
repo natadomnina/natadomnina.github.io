@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<meta name="robots" content="noindex, nofollow">
+
 </head>
 <body>
 <header>
@@ -204,10 +204,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--sea)}
 .fl{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:400}
 .small{margin-top:34px;font-size:13px;color:var(--soft)}
 </style>
-<script>const S=["golden-hour","kingfishers-dream","fairywrens-garden","sunbirds-blaze","chats-ember","malachites-blush","blue-wrens-dusk","in-flight"];
+<script>const S=["golden-hour","kingfishers-dream","fairywrens-garden","sunbirds-blaze","chats-ember","malachites-blush","blue-wrens-dusk","torch-ginger-flight"];
 
 {
-const birds=[["b1","Golden Hour"],["b2","Kingfisher’s Dream"],["b3","Fairywren’s Garden"],["b4","Sunbird’s Blaze"],["b5","Chat’s Ember"],["b6","Malachite’s Blush"],["b7","Blue Wren’s Dusk"],["b8","In Flight (untitled)"]];
+const birds=[["b1","Golden Hour"],["b2","Kingfisher’s Dream"],["b3","Fairywren’s Garden"],["b4","Sunbird’s Blaze"],["b5","Chat’s Ember"],["b6","Malachite’s Blush"],["b7","Blue Wren’s Dusk"],["b8","Torch Ginger Flight"]];
 document.getElementById('birdgrid').innerHTML=birds.map(([f,t],i)=>`<a class="card rv" href="birds-${S[i]}.html"><div class="im"><img src="img/${f}.jpg" alt="${t}, watercolor" loading="lazy"></div><div class="cap">${t}</div><div class="meta">${i+1} of 10 · Original · <b>Available</b></div></a>`).join('');
 const ser=[["b2","The Birds Series","Ten original watercolors, 2026.","See the series","birds.html"],["f_dolores","Fantasy & Myths","Mythic women, creatures and magic forests.","Explore","fantasy.html"],["flw-blue-poppy_t","Flowers","Digital prints in the WaterColorJazz shop.","See flowers","flowers.html"],["curdie15_t","Book Illustration","George MacDonald’s fairy tales, Narnia Center.","View books","book-illustration.html"]];
 document.getElementById('sergrid').innerHTML=ser.map(([f,t,d,b,h])=>`<div class="rv"><a class="ci" href="${h}"><img src="img/${f}.jpg" alt="" loading="lazy"></a><h3>${t}</h3><p>${d}</p><a class="pill" href="${h}">${b}</a></div>`).join('');
